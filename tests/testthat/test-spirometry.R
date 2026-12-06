@@ -46,7 +46,7 @@ test_that("GLI Global FVC matches the official tables", {
 })
 
 test_that("GLI-2012 FEV1 reproduces the worked examples in the GLI implementation memo (2015)", {
-  # 'Implementing GLI 2012 lung function regression equations', 19 July 2015, Section 3 (look-up table results).
+  # 'Implementing GLI 2012 lung function regression equations', 19 July 2015, Section 3 (look-up table results).  # phi-ok
   # The memo rounds intermediate values to 4 decimals and uses z = 1.644 for the LLN (vmtools uses qnorm(0.95) = 1.6449).
   memo <- function(method) predict_FEV1(age = c(4.8, 12.2, 53, 39.1, 39.1), height = c(107, 152, 175, 165, 165),
                       race = c("caucasian", "aa", "sea", "sea", "other"), sex = c("M", "M", "M", "F", "F"),

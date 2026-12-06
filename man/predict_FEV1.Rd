@@ -88,7 +88,7 @@ intervals, with linear interpolation between them. Two methods are offered:
   \item{\code{"lookup"} (default)}{GLI's method: the official lookup tables with linear
     interpolation. Exact GLI values. The tables are listed in \code{data-raw/} in the package source.}
   \item{\code{"polynomial"}}{Closed-form formulas: three fifth-order polynomials in (age/100) - the
-    form the GLI memo "Implementing GLI 2012 lung function regression equations" (19 July 2015) uses
+    form the GLI memo "Implementing GLI 2012 lung function regression equations" (19 July 2015) uses  % phi-ok
     for adults - on ages 3-12, 12-25 and 25-95, fitted (minimax) to the official tables and joined with
     equal value and slope at ages 12 and 25. Useful when the same calculation must be reproduced in
     other software. Compared with the lookup method at every 0.25-year age from 3 to 95, predicted

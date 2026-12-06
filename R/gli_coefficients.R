@@ -6,7 +6,7 @@
 #   GLI-2012: Quanjer PH, et al. Eur Respir J 2012;40:1324-43 (official GLI workbook lookuptables.xls,
 #             online supplement to that paper: https://publications.ersnet.org/content/erj/40/6/1324;
 #             FEV1 values match Tables E1 and E3 of the GLI memo 'Implementing GLI 2012 lung function
-#             regression equations', 19 July 2015).
+#             regression equations', 19 July 2015).  # phi-ok
 #   GLI-Global: Bowerman C, et al. Am J Respir Crit Care Med 2023;207:768-74, online supplement
 #               Table E2 (checked against the equations in the official GLI Global lookup-table workbook).
 #   M = exp(a0 + a1*ln(height) + a2*ln(age) + [GLI-2012 ethnic terms a3..a6] + Mspline)

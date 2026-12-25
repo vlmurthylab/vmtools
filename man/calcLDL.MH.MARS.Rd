@@ -15,7 +15,8 @@ calcLDL.MH.MARS(tc, hdl, tg)
 }
 \value{
 LDL cholesterol in mg/dL as numeric value. NA when an input is missing or not positive, when
-triglycerides are 400 mg/dL or more, or when the result wouldn't be positive
+triglycerides are 400 mg/dL or more, when HDL cholesterol isn't lower than total cholesterol, or when the
+result wouldn't be positive
 }
 \description{
 This function calculates LDL cholesterol from the standard lipid panel by the 2026 Martin-Hopkins equation,

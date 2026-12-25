@@ -14,7 +14,8 @@
 #' @param hdl HDL cholesterol in mg/dL
 #' @param tg triglycerides in mg/dL
 #' @return LDL cholesterol in mg/dL as numeric value. NA when an input is missing or not positive, when
-#' triglycerides are 400 mg/dL or more, or when the result wouldn't be positive
+#' triglycerides are 400 mg/dL or more, when HDL cholesterol isn't lower than total cholesterol, or when the
+#' result wouldn't be positive
 #' @keywords LDL
 #' @seealso \code{\link{calcLDL.NIH}}, \code{\link{calcLDL.Friedewald}}
 #' @examples
@@ -31,7 +32,7 @@ calcLDL.MH.MARS <- function(tc, hdl, tg) {
     h(266 - tc) * h(167 - tg) / 2429.81 - h(567 - tc) * h(tg - 167) / 1761.20 +
     h(167 - tg) * h(hdl - 47) / 1132.89 - h(tg - 167) * h(hdl - 31) / 762.68
   ldl <- tc - hdl - vldl
-  valid <- tc > 0 & hdl > 0 & tg > 0 & tg < 400 & ldl > 0 & is.finite(ldl)
+  valid <- hdl > 0 & tc > hdl & tg > 0 & tg < 400 & ldl > 0 & is.finite(ldl)
   ldl[!(valid %in% TRUE)] <- NA
   return(ldl)
 }

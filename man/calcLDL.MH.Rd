@@ -21,7 +21,7 @@ result wouldn't be positive
 \description{
 This function calculates LDL cholesterol from the standard lipid panel by the original Martin-Hopkins equation,
 which divides triglycerides by a factor from a table (the median ratio of triglycerides to VLDL cholesterol)
-of ranges of triglycerides by 6 of non-HDL cholesterol, for triglycerides under 400 mg/dL.
+of 29 ranges of triglycerides by 6 of non-HDL cholesterol, for triglycerides under 400 mg/dL.
 Reference: Martin SS, et al. JAMA 2013;310:2061-2068
 DOI: 10.1001/jama.2013.280532
 }

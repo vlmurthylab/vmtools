@@ -2,7 +2,7 @@
 #'
 #' This function calculates LDL cholesterol from the standard lipid panel by the original Martin-Hopkins equation,
 #' which divides triglycerides by a factor from a table (the median ratio of triglycerides to VLDL cholesterol)
-#' of ranges of triglycerides by 6 of non-HDL cholesterol, for triglycerides under 400 mg/dL.
+#' of 29 ranges of triglycerides by 6 of non-HDL cholesterol, for triglycerides under 400 mg/dL.
 #' Reference: Martin SS, et al. JAMA 2013;310:2061-2068
 #' DOI: 10.1001/jama.2013.280532
 #'
@@ -63,7 +63,8 @@ calcLDL.MH <- function(tc, hdl, tg) {
 # the table (above) for that triglycerides and non-HDL cholesterol, NA outside
 # the table's triglycerides (lowest <= tg < end; always over 0)
 .ldl_mh <- function(tc, hdl, tg, factors, lowest, end) {
-  nonhdl <- tc - hdl
+  # rounded so that 135.1 - 35.1 is 100, not just under it
+  nonhdl <- round(tc - hdl, 6)
   valid <- hdl > 0 & nonhdl > 0 & is.finite(nonhdl) & tg > 0 & tg >= lowest & tg < end
   ok <- which(valid)
   nonhdl <- rep_len(nonhdl, length(valid))[ok]

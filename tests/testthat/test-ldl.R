@@ -85,7 +85,7 @@ test_that("calcLDL.MH.MARS follows the published equation, within its limits", {
 })
 
 test_that("calcLDL.MH and calcLDL.MH.Extended use the right cell of their tables", {
-  # factors read from the papers' tables: each side of the limits of a range, and the corners
+  # factors from the published tables: each side of the limits of a range, and the corners
   expect_equal(calcLDL.MH(200, 50, c(100, 101)), 150 - c(100, 101) / c(4.8, 5.0))
   expect_equal(calcLDL.MH(150, c(51, 50), 45), c(99 - 45 / 3.5, 100 - 45 / 3.4))
   expect_equal(calcLDL.MH(c(270, 269), 50, c(399, 399)), c(220 - 399 / 5.9, 219 - 399 / 6.5))
@@ -101,4 +101,46 @@ test_that("calcLDL.MH and calcLDL.MH.Extended use the right cell of their tables
   expect_identical(calcLDL.MH(110, 40, 390), 70 - 390 / 9.5)
   expect_identical(calcLDL.MH(60, 40, 390), NA_real_)
   expect_identical(calcLDL.MH(numeric(), numeric(), numeric()), numeric())
+})
+
+test_that("the Martin-Hopkins tables are those published", {
+  # sums of the factors (times 10) by row and by column, and where each range of triglycerides starts, worked out
+  # from the text of the papers' own tables (Figure 2 of 2013; eTable 1A of 2021): a mistyped, moved or swapped
+  # factor changes one of them
+  same <- function(table, starts, rows, columns) {
+    expect_equal(table[, 1], starts)
+    expect_equal(rowSums(table[, -1]) * 10, rows)
+    expect_equal(colSums(table[, -1]) * 10, columns)
+  }
+  same(vmtools:::.mh_factors_180,
+       starts = c(0, 50, 57, 62, 67, 72, 76, 80, 84, 88, 93, 97, 101, 106, 111, 116, 121, 127, 133, 139, 147,
+                155, 164, 174, 186, 202, 221, 248, 293),
+       rows = c(198, 222, 237, 247, 256, 263, 268, 273, 277, 281, 287, 288, 295, 298, 303, 309, 312, 318, 323,
+                329, 335, 342, 348, 357, 367, 378, 393, 413, 447),
+       columns = c(1718, 1599, 1508, 1439, 1382, 1318))
+  same(vmtools:::.mh_factors_240,
+       starts = seq(400, 790, by = 10),
+       rows = c(471, 475, 473, 482, 494, 492, 505, 488, 502, 506, 505, 520, 516, 518, 516, 528, 542, 562, 543,
+                536, 552, 573, 593, 568, 571, 566, 574, 574, 604, 591, 608, 578, 604, 640, 621, 639, 640, 646,
+                703, 627),
+       columns = c(5647, 4235, 3622, 3242, 2964, 2536))
+})
+
+test_that("each range of non-HDL cholesterol uses its own column", {
+  nonhdl <- c(99, 100, 129, 130, 159, 160, 189, 190, 219, 220)
+  expect_equal(calcLDL.MH(nonhdl + 50, 50, 150),
+               nonhdl - 150 / c(6.5, 6.0, 6.0, 5.7, 5.7, 5.4, 5.4, 5.1, 5.1, 4.8))
+  expect_equal(calcLDL.MH.Extended(nonhdl + 50, 50, 500),
+               nonhdl - 500 / c(12.1, 9.2, 9.2, 8.4, 8.4, 7.5, 7.5, 7.1, 7.1, 6.2))
+  # exactly 100 although 135.1 - 35.1 isn't, as computers count
+  expect_equal(calcLDL.MH.Extended(seq(110, 180, by = 0.1), seq(10, 80, by = 0.1), 780), rep(100 - 780 / 12.3, 701))
+})
+
+test_that("calcLDL.MH.MARS: every term, and its limits", {
+  # high triglycerides with high HDL cholesterol
+  expect_equal(calcLDL.MH.MARS(300, 70, 367),
+               300 - 70 - (28.86 + 115 / 18.13 + 200 / 3.11 - 13 / 7.37 - 267 * 200 / 1761.20 - 200 * 39 / 762.68))
+  expect_equal(calcLDL.MH.MARS(568, 31, 300), 568 - 31 - (28.86 + 383 / 18.13 + 133 / 3.11 + 26 / 9.59))
+  expect_identical(calcLDL.MH.MARS(c(200, 200, Inf, 200, NA, 50), c(200, 210, 50, 0, 40, 45), c(275, 275, 100, 100, 100, 100)),
+                   rep(NA_real_, 6))
 })

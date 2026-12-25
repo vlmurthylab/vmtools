@@ -61,7 +61,12 @@ test_that("both match the LDL cholesterol CDC published for NHANES 2017-March 20
   expect_gt(sum(d$LBXTR >= 400 & !is.na(d$LBDLDLN), na.rm = TRUE), 20)
   expect_equal(round(calcLDL.NIH(d$LBXTC, d$LBDHDD, d$LBXTR)), d$LBDLDLN)
   expect_equal(round(calcLDL.Friedewald(d$LBXTC, d$LBDHDD, d$LBXTR)), d$LBDLDL)
-  # LBDLDLM is the original, table-based Martin-Hopkins: the 2026 paper found the simplified one a median 0.5 lower
+  # LBDLDLM is the original Martin-Hopkins with a finer table, of 360 cells: with 180, the same to 2.5 mg/dL
+  original <- calcLDL.MH(d$LBXTC, d$LBDHDD, d$LBXTR)
+  expect_identical(is.na(original), is.na(d$LBDLDLM))
+  expect_lt(max(abs(original - d$LBDLDLM), na.rm = TRUE), 2.5)
+  expect_lt(abs(stats::median(original - d$LBDLDLM, na.rm = TRUE)), 0.2)
+  # the 2026 paper found the simplified one a median 0.5 lower
   difference <- stats::median(calcLDL.MH.MARS(d$LBXTC, d$LBDHDD, d$LBXTR) - d$LBDLDLM, na.rm = TRUE)
   expect_gt(difference, -0.8)
   expect_lt(difference, -0.2)
@@ -77,4 +82,23 @@ test_that("calcLDL.MH.MARS follows the published equation, within its limits", {
   expect_equal(calcLDL.MH.MARS(600, 30, 300), 600 - 30 - (28.86 + 415 / 18.13 + 133 / 3.11 + 27 / 9.59))
   expect_identical(is.na(calcLDL.MH.MARS(250, 40, c(399.9, 400, NA, 0))), c(FALSE, TRUE, TRUE, TRUE))
   expect_identical(calcLDL.MH.MARS(numeric(), numeric(), numeric()), numeric())
+})
+
+test_that("calcLDL.MH and calcLDL.MH.Extended use the right cell of their tables", {
+  # factors read from the papers' tables: each side of the limits of a range, and the corners
+  expect_equal(calcLDL.MH(200, 50, c(100, 101)), 150 - c(100, 101) / c(4.8, 5.0))
+  expect_equal(calcLDL.MH(150, c(51, 50), 45), c(99 - 45 / 3.5, 100 - 45 / 3.4))
+  expect_equal(calcLDL.MH(c(270, 269), 50, c(399, 399)), c(220 - 399 / 5.9, 219 - 399 / 6.5))
+  expect_equal(calcLDL.MH(120, 40, c(49, 50, 292, 293)), 80 - c(49, 50, 292, 293) / c(3.5, 4.0, 8.5, 9.5))
+  expect_equal(calcLDL.MH.Extended(c(135, 285), 35, 400), c(100 - 400 / 8.7, 250 - 400 / 6.1))
+  expect_equal(calcLDL.MH.Extended(285, 35, c(409.5, 410, 799)), 250 - c(409.5, 410, 799) / c(6.1, 6.0, 6.7))
+  expect_equal(calcLDL.MH.Extended(134, 35, 785), 99 - 785 / 23.9)
+  # the two meet at 400, with no value from both
+  tg <- c(0, 1, 399, 399.9, 400, 799, 799.9, 800, NA)
+  expect_identical(is.na(calcLDL.MH(300, 40, tg)), c(TRUE, FALSE, FALSE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE))
+  expect_identical(is.na(calcLDL.MH.Extended(300, 40, tg)), c(TRUE, TRUE, TRUE, TRUE, FALSE, FALSE, FALSE, TRUE, TRUE))
+  expect_identical(calcLDL.MH(c(NA, 200, 50, 60, Inf), c(40, NA, 60, 0, 40), 100), rep(NA_real_, 5))
+  expect_identical(calcLDL.MH(110, 40, 390), 70 - 390 / 9.5)
+  expect_identical(calcLDL.MH(60, 40, 390), NA_real_)
+  expect_identical(calcLDL.MH(numeric(), numeric(), numeric()), numeric())
 })

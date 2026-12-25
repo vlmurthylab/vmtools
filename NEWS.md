@@ -3,7 +3,10 @@
 * New `calcLDL.NIH()`: LDL cholesterol from the standard lipid panel by the Sampson-NIH equation
   (Sampson et al. 2020), for triglycerides up to 800 mg/dL.
 * New `calcLDL.Friedewald()`: the same by the Friedewald equation (1972), for triglycerides under 400 mg/dL.
-* Both match the LDL cholesterol CDC published for NHANES 2017-March 2020.
+* New `calcLDL.MH()`, `calcLDL.MH.Extended()` and `calcLDL.MH.MARS()`: the same by the Martin-Hopkins equations:
+  the original (2013, triglycerides under 400 mg/dL), extended (2021, 400 to 799 mg/dL) and simplified, without a
+  table (2026, under 400 mg/dL).
+* The NIH and Friedewald equations match the LDL cholesterol CDC published for NHANES 2017-March 2020.
 
 # vmtools 0.2.0
 

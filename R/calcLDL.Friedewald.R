@@ -25,7 +25,7 @@
 
 calcLDL.Friedewald <- function(tc, hdl, tg) {
   ldl <- tc - hdl - tg / 5
-  valid <- tc > 0 & hdl > 0 & tg > 0 & tg < 400 & ldl > 0
+  valid <- tc > 0 & hdl > 0 & tg > 0 & tg < 400 & ldl > 0 & is.finite(ldl)
   ldl[!(valid %in% TRUE)] <- NA
   return(ldl)
 }

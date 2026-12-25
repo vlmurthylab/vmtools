@@ -51,7 +51,7 @@ predict_FEV1(age = 40, height = 175, sex = "M", fev1 = 3.6, equations = "GLI-Glo
 
 # LDL cholesterol from the lipid panel (mg/dL), by the NIH equation
 calcLDL.NIH(tc = 200, hdl = 50, tg = 100)
-#> 131.97
+#> 131.9667
 calcLDL.Friedewald(tc = 200, hdl = 50, tg = 100)
 #> 130
 
@@ -70,7 +70,7 @@ calcHOMA.IR(insulin = 10, glucose = 100)
 
 ## Validation
 
-The test suite in `tests/testthat` checks the PCE against the worked example in Goff 2013 (Table A), the PREVENT equations against the reference values in the [preventr](https://github.com/martingmayer/preventr) package's test suite, and the spirometry functions against the official GLI-2012 and GLI Global lookup tables and the worked examples in the GLI implementation memo (2015).
+The test suite in `tests/testthat` checks the PCE against the worked example in Goff 2013 (Table A), the LDL equations against values worked by hand, the PREVENT equations against the reference values in the [preventr](https://github.com/martingmayer/preventr) package's test suite, and the spirometry functions against the official GLI-2012 and GLI Global lookup tables and the worked examples in the GLI implementation memo (2015).
 
 ## Citation
 

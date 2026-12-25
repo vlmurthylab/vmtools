@@ -27,3 +27,8 @@ test_that("calcLDL.Friedewald follows the published equation, within its limits"
   expect_true(all(is.na(calcLDL.Friedewald(c(NA, 200, 200, 0, 200, 200, 60), c(40, NA, 40, 40, 0, 40, 40), c(100, 100, NA, 100, 100, 0, 100)))))
   expect_identical(calcLDL.Friedewald(numeric(), numeric(), numeric()), numeric())
 })
+
+test_that("an infinite input gives NA", {
+  expect_identical(calcLDL.NIH(Inf, 50, 100), NA_real_)
+  expect_identical(calcLDL.Friedewald(Inf, 50, 100), NA_real_)
+})

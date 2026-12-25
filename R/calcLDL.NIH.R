@@ -25,7 +25,7 @@
 
 calcLDL.NIH <- function(tc, hdl, tg) {
   ldl <- tc / 0.948 - hdl / 0.971 - (tg / 8.56 + tg * (tc - hdl) / 2140 - tg^2 / 16100) - 9.44
-  valid <- hdl > 0 & tc > hdl & tg > 0 & tg <= 800 & ldl > 0
+  valid <- hdl > 0 & tc > hdl & tg > 0 & tg <= 800 & ldl > 0 & is.finite(ldl)
   ldl[!(valid %in% TRUE)] <- NA
   return(ldl)
 }

@@ -14,5 +14,5 @@ Encoding: UTF-8
 Depends: R (>= 3.5.0)
 RoxygenNote: 7.3.2
 Imports: rvest, xml2, dplyr, httr, purrr
-Suggests: qs, testthat (>= 3.0.0)
+Suggests: foreign, qs, testthat (>= 3.0.0)
 Config/testthat/edition: 3

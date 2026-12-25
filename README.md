@@ -70,7 +70,7 @@ calcHOMA.IR(insulin = 10, glucose = 100)
 
 ## Validation
 
-The test suite in `tests/testthat` checks the PCE against the worked example in Goff 2013 (Table A), the LDL equations against values worked by hand, the PREVENT equations against the reference values in the [preventr](https://github.com/martingmayer/preventr) package's test suite, and the spirometry functions against the official GLI-2012 and GLI Global lookup tables and the worked examples in the GLI implementation memo (2015).
+The test suite in `tests/testthat` checks the PCE against the worked example in Goff 2013 (Table A), the LDL equations against the values CDC published for more than 4,600 participants of [NHANES 2017–March 2020](https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_TRIGLY.htm) (downloaded by the test; all match), the PREVENT equations against the reference values in the [preventr](https://github.com/martingmayer/preventr) package's test suite, and the spirometry functions against the official GLI-2012 and GLI Global lookup tables and the worked examples in the GLI implementation memo (2015).
 
 ## Citation
 

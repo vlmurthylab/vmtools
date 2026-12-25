@@ -32,3 +32,33 @@ test_that("an infinite input gives NA", {
   expect_identical(calcLDL.NIH(Inf, 50, 100), NA_real_)
   expect_identical(calcLDL.Friedewald(Inf, 50, 100), NA_real_)
 })
+
+test_that("the limits are exactly those documented", {
+  # low results that are still positive, a low HDL, and triglycerides at each side of the limits
+  expect_equal(calcLDL.NIH(60, 40, 30), 60 / 0.948 - 40 / 0.971 - (30 / 8.56 + 30 * 20 / 2140 - 30^2 / 16100) - 9.44)
+  expect_equal(calcLDL.Friedewald(60, 40, 30), 14)
+  expect_identical(calcLDL.NIH(50, 45, 100), NA_real_)
+  expect_false(is.na(calcLDL.NIH(200, 10, 100)))
+  expect_identical(is.na(calcLDL.NIH(250, 40, c(799.9, 800, 800.1))), c(FALSE, FALSE, TRUE))
+  expect_identical(is.na(calcLDL.Friedewald(250, 40, c(399.9, 400, 400.1))), c(FALSE, TRUE, TRUE))
+})
+
+# CDC publishes LDL by both equations for NHANES participants, with the lipid panel each was calculated from
+# (public data, downloaded each time; LBDLDL is Friedewald, LBDLDLN NIH equation 2, whole numbers).
+test_that("both match the LDL cholesterol CDC published for NHANES 2017-March 2020", {
+  skip_on_cran()
+  skip_if_not_installed("foreign")
+  read <- function(name) {
+    file <- tempfile(fileext = ".xpt")
+    on.exit(unlink(file))
+    url <- paste0("https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/", name, ".xpt")
+    ok <- tryCatch(suppressWarnings(utils::download.file(url, file, mode = "wb", quiet = TRUE)) == 0, error = function(e) FALSE)
+    if (!ok) skip("NHANES couldn't be downloaded")
+    foreign::read.xport(file)
+  }
+  d <- merge(merge(read("P_TRIGLY"), read("P_HDL"), by = "SEQN"), read("P_TCHOL"), by = "SEQN")
+  expect_gt(sum(!is.na(d$LBDLDLN)), 4000)
+  expect_gt(sum(d$LBXTR >= 400 & !is.na(d$LBDLDLN), na.rm = TRUE), 20)
+  expect_equal(round(calcLDL.NIH(d$LBXTC, d$LBDHDD, d$LBXTR)), d$LBDLDLN)
+  expect_equal(round(calcLDL.Friedewald(d$LBXTC, d$LBDHDD, d$LBXTR)), d$LBDLDL)
+})

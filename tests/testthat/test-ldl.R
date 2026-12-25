@@ -61,4 +61,20 @@ test_that("both match the LDL cholesterol CDC published for NHANES 2017-March 20
   expect_gt(sum(d$LBXTR >= 400 & !is.na(d$LBDLDLN), na.rm = TRUE), 20)
   expect_equal(round(calcLDL.NIH(d$LBXTC, d$LBDHDD, d$LBXTR)), d$LBDLDLN)
   expect_equal(round(calcLDL.Friedewald(d$LBXTC, d$LBDHDD, d$LBXTR)), d$LBDLDL)
+  # LBDLDLM is the original, table-based Martin-Hopkins: the 2026 paper found the simplified one a median 0.5 lower
+  difference <- stats::median(calcLDL.MH.MARS(d$LBXTC, d$LBDHDD, d$LBXTR) - d$LBDLDLM, na.rm = TRUE)
+  expect_gt(difference, -0.8)
+  expect_lt(difference, -0.2)
+})
+
+test_that("calcLDL.MH.MARS follows the published equation, within its limits", {
+  # the worked example in the paper's supplement: VLDL 25.4, LDL 35
+  expect_equal(round(100 - 40 - calcLDL.MH.MARS(100, 40, 200), 1), 25.4)
+  expect_equal(round(calcLDL.MH.MARS(100, 40, 200)), 35)
+  # the terms that example leaves at 0, by hand: low triglycerides with high HDL; high total cholesterol
+  expect_equal(calcLDL.MH.MARS(200, 60, 100),
+               200 - 60 - (28.86 + 15 / 18.13 - 67 / 5.94 - 3 / 7.37 + 66 * 67 / 2429.81 + 67 * 13 / 1132.89))
+  expect_equal(calcLDL.MH.MARS(600, 30, 300), 600 - 30 - (28.86 + 415 / 18.13 + 133 / 3.11 + 27 / 9.59))
+  expect_identical(is.na(calcLDL.MH.MARS(250, 40, c(399.9, 400, NA, 0))), c(FALSE, TRUE, TRUE, TRUE))
+  expect_identical(calcLDL.MH.MARS(numeric(), numeric(), numeric()), numeric())
 })

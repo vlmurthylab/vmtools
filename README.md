@@ -19,6 +19,7 @@ remotes::install_github("vlmurthylab/vmtools")
 | | `calcPCE()` (Pooled Cohort Equations) | Goff DC, et al. *Circulation* 2014;129:S49–73 ([doi:10.1161/01.cir.0000437741.48606.98](https://doi.org/10.1161/01.cir.0000437741.48606.98)) |
 | Lipids | `calcLDL.NIH()`: LDL cholesterol by the Sampson-NIH equation, for triglycerides up to 800 mg/dL | Sampson M, et al. *JAMA Cardiol* 2020;5:540–8 ([doi:10.1001/jamacardio.2020.0013](https://doi.org/10.1001/jamacardio.2020.0013)) |
 | | `calcLDL.Friedewald()`: the Friedewald equation, for triglycerides under 400 mg/dL | Friedewald WT, et al. *Clin Chem* 1972;18:499–502 ([doi:10.1093/clinchem/18.6.499](https://doi.org/10.1093/clinchem/18.6.499)) |
+| | `calcLDL.MH.MARS()`: the simplified (table-free) Martin-Hopkins equation, for triglycerides under 400 mg/dL | Park J, et al. *JAMA Cardiol* 2026;11:847–856 ([doi:10.1001/jamacardio.2026.2314](https://doi.org/10.1001/jamacardio.2026.2314)) |
 | Insulin resistance and sensitivity | `calcHOMA.IR()`, `calcHOMA.beta()` | Matthews DR, et al. *Diabetologia* 1985;28:412–9 |
 | | `calcQUICKI()` | Katz A, et al. *J Clin Endocrinol Metab* 2000;85:2402–10 |
 | | `calcMatsuda.ISI()` | Matsuda M, DeFronzo RA. *Diabetes Care* 1999;22:1462–70 |

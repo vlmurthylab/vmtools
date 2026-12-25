@@ -1,14 +1,14 @@
 Package: vmtools
 Type: Package
 Title: Venk Murthy's Handy Tools
-Version: 0.2.0
+Version: 0.3.0
 Authors@R:
     person("Venkatesh L.", "Murthy", role = c("aut", "cre"),
            email = "venkmurthy@gmail.com") # phi-ok: the maintainer contact R requires, not a study participant
 Description: Handy tools for cardiometabolic epidemiology, including the PREVENT
-    and Pooled Cohort Equations risk scores, insulin sensitivity and resistance
-    indices, GLI-2012 and GLI Global spirometry reference equations, and Human Metabolome
-    Database lookups.
+    and Pooled Cohort Equations risk scores, LDL cholesterol equations,
+    insulin sensitivity and resistance indices, GLI-2012 and GLI Global
+    spirometry reference equations, and Human Metabolome Database lookups.
 License: GPL-3
 Encoding: UTF-8
 Depends: R (>= 3.5.0)

@@ -1,3 +1,9 @@
+# vmtools 0.3.0
+
+* New `calcLDL.NIH()`: LDL cholesterol from the standard lipid panel by the Sampson-NIH equation
+  (Sampson et al. 2020), for triglycerides up to 800 mg/dL.
+* New `calcLDL.Friedewald()`: the same by the Friedewald equation (1972), for triglycerides under 400 mg/dL.
+
 # vmtools 0.2.0
 
 ## GLI spirometry equations
